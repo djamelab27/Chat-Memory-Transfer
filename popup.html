@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Chat Memory Transfer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">
+        <img src="icons/icon48.png" alt="">
+      </div>
+      <div>
+        <h1>Chat Memory Transfer</h1>
+        <p id="subtitle">Move this chat into a new persistent thread.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="stats">
+        <div>
+          <span id="messageCount">...</span>
+          <small>messages detected</small>
+        </div>
+        <div class="status-pill" id="pageStatus">Checking</div>
+      </div>
+
+      <label class="option">
+        <input type="checkbox" id="autoSend" checked>
+        <span>
+          <strong>Auto-send after transfer</strong>
+          <small>Open the new chat, paste the context, then press send.</small>
+        </span>
+      </label>
+
+      <label class="option">
+        <input type="checkbox" id="compactPrompt" checked>
+        <span>
+          <strong>Clean context prompt</strong>
+          <small>Ask ChatGPT to confirm import without summarizing everything.</small>
+        </span>
+      </label>
+
+      <button id="transferBtn" class="primary">
+        <span>Transfer this chat</span>
+      </button>
+
+      <button id="copyBtn" class="secondary">
+        Copy context only
+      </button>
+    </section>
+
+    <div class="note" id="status">
+      Everything stays local. No server, no tracking.
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
